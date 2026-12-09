@@ -1,0 +1,5 @@
+{
+  "name": "diagram-design",
+  "version": "3.0.0",
+  "description": "Generate self-contained HTML architecture diagrams from a codebase: architecture, layer stack, dependency graph, deployment, and sequence diagrams with inline SVG and an editorial design system."
+}
