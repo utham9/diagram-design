@@ -9,10 +9,11 @@ deployment, and sequence.
 
 ```
 skills/diagram-design/
-  SKILL.md       # instructions the agent follows
-  references/    # design system, connector rules, one file per diagram type
-  assets/        # HTML templates (light, dark, full) and worked examples
-  scripts/       # self_check.py, verify_geometry.py, export_png.py (optional preview)
+  SKILL.md                      # instructions the agent follows
+  references/design-system.md   # colors, fonts, SVG primitives, connector rules, layout, budgets
+  references/diagram-types.md   # one section per diagram type
+  assets/                       # 3 templates (light, dark, full) + 1 example per type
+  scripts/                      # self_check.py, verify_geometry.py
 ```
 
 ## Claude Code
@@ -42,7 +43,6 @@ ln -s "$PWD/skills/diagram-design" ~/.gemini/skills/diagram-design
 ## Requirements
 
 - Python 3 for the checkers (`self_check.py`, `verify_geometry.py`), standard library only.
-- Optional: Playwright for the render-and-look preview (`pip install playwright && playwright install chromium`).
 
 ## License
 

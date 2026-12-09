@@ -35,13 +35,13 @@ Use when a reader will learn more about the system from a picture than from pros
 
 | If you're showing… | Use | Reference |
 |---|---|---|
-| Components + connections in one snapshot (services, apps, stores, external APIs) | **Architecture** (default) | [type-architecture.md](references/type-architecture.md) |
-| Stacked abstraction levels (UI → API → domain → persistence) | **Layer stack** | [type-layers.md](references/type-layers.md) |
-| What depends on what across packages/modules, with fan-in or cycles | **Dependency graph** | [type-dependency.md](references/type-dependency.md) |
-| Where software runs — environments, hosts, pods, replicas, ports | **Deployment** | [type-deployment.md](references/type-deployment.md) |
-| Time-ordered calls between components for one request/flow | **Sequence** | [type-sequence.md](references/type-sequence.md) |
+| Components + connections in one snapshot (services, apps, stores, external APIs) | **Architecture** (default) | [diagram-types.md § Architecture](references/diagram-types.md#architecture) |
+| Stacked abstraction levels (UI → API → domain → persistence) | **Layer stack** | [diagram-types.md § Layer Stack](references/diagram-types.md#layer-stack) |
+| What depends on what across packages/modules, with fan-in or cycles | **Dependency graph** | [diagram-types.md § Dependency Graph](references/diagram-types.md#dependency-graph) |
+| Where software runs — environments, hosts, pods, replicas, ports | **Deployment** | [diagram-types.md § Deployment](references/diagram-types.md#deployment) |
+| Time-ordered calls between components for one request/flow | **Sequence** | [diagram-types.md § Sequence](references/diagram-types.md#sequence) |
 
-**Always load the chosen type reference before drawing.** If unsure, pick Architecture.
+**Always read the chosen type's section in `references/diagram-types.md` before drawing.** If unsure, pick Architecture.
 
 **Confirm before drawing.** State in one short message: the chosen type, the canvas size, and anything the complexity budget (§7) forces out. If the user is reachable, let them redirect; otherwise proceed and note assumptions beside the deliverable.
 
@@ -66,7 +66,7 @@ Use when a reader will learn more about the system from a picture than from pros
 
 ## 5. Design system
 
-[`references/style-guide.md`](references/style-guide.md) is the single source of truth for colors, typography, and tokens. This file names semantic roles only:
+[`references/design-system.md`](references/design-system.md) is the single source of truth for colors, typography, and tokens. This file names semantic roles only:
 
 | Role | Purpose |
 |---|---|
@@ -77,7 +77,7 @@ Use when a reader will learn more about the system from a picture than from pros
 | `accent`, `accent-tint` | 1–2 focal elements per diagram |
 | `link` | HTTP/API calls, external arrows |
 
-Snippets write roles as placeholders (`{ink}`, `{ink @ 0.40}`, `{node-name}`, `{sublabel}`…). Resolve every placeholder against `style-guide.md` before emitting. Node treatments (focal, backend, store, external, input, optional, security): [style-guide.md § Node type → treatment](references/style-guide.md#node-type--treatment).
+Snippets write roles as placeholders (`{ink}`, `{ink @ 0.40}`, `{node-name}`, `{sublabel}`…). Resolve every placeholder against `design-system.md` before emitting. Node treatments (focal, backend, store, external, input, optional, security): [design-system.md § Node type → treatment](references/design-system.md#node-type--treatment).
 
 **Typography:** Instrument Serif for the H1 title, Geist sans 600 for node names, Geist Mono for sublabels, eyebrows, and arrow labels.
 
@@ -85,7 +85,7 @@ Snippets write roles as placeholders (`{ink}`, `{ink @ 0.40}`, `{node-name}`, `{
 
 ## 6. Core SVG primitives
 
-Exact markup (background, markers, node box, arrow label, legend): [`references/primitives-core.md`](references/primitives-core.md). The templates already define the background and the `arrow`, `arrow-accent`, `arrow-link` markers.
+Exact markup (background, markers, node box, arrow label, legend): [`references/design-system.md` § Core SVG primitives](references/design-system.md#core-svg-primitives). The templates already define the background and the `arrow`, `arrow-accent`, `arrow-link` markers.
 
 - **Arrows:** `muted` by default, `accent` for the headline path, `link` for HTTP/API and external calls, dashed `5,4` for optional/async/return. Draw arrows before boxes.
 - **Node box:** opaque paper mask rect, then the styled box at `rx=6`, a rectangular type tag at `rx=2`, the name in Geist 600, and a Geist Mono sublabel.
@@ -103,7 +103,7 @@ Exact markup (background, markers, node box, arrow label, legend): [`references/
 
 ## 7. Layout, size & budget
 
-Structural geometry sits on a 4px grid. Allowed values and page layout: [`references/layout-budget.md`](references/layout-budget.md).
+Structural geometry sits on a 4px grid. Allowed values and page layout: [`references/design-system.md` § Layout](references/design-system.md#layout--spacing).
 
 **Canvas size** (sets the `viewBox`):
 
@@ -117,19 +117,19 @@ Structural geometry sits on a 4px grid. Allowed values and page layout: [`refere
 
 **Narrow screens:** wrap the SVG in `<div class="diagram-container">` with `overflow-x: auto`, and set `svg { width: 100%; min-width: <viewBox width>px; }`. In `@media print` release both (`overflow-x: visible; min-width: 0`).
 
-**Complexity budget:** max 9 nodes, 12 arrows, 2 accent elements. Per-type limits are in `layout-budget.md`. Over budget → split into overview + detail.
+**Complexity budget:** max 9 nodes, 12 arrows, 2 accent elements. Per-type limits are in `design-system.md`. Over budget → split into overview + detail.
 
 ---
 
 ## 8. Summary cards (full variant only)
 
-Don't use 3 identical cards. Vary widths (`1.1fr 1fr 0.9fr`), white background, 1px `rule` border, 6px radius, no shadow. Markup: [layout-budget.md § Summary Card Pattern](references/layout-budget.md#summary-card-pattern).
+Don't use 3 identical cards. Vary widths (`1.1fr 1fr 0.9fr`), white background, 1px `rule` border, 6px radius, no shadow. Markup: [design-system.md § Summary Card Pattern](references/design-system.md#summary-card-pattern).
 
 ---
 
 ## 9. Pre-output checklist
 
-- [ ] Right type for the question (§3)? Loaded its reference?
+- [ ] Right type for the question (§3)? Read its section in `diagram-types.md`?
 - [ ] Every node and edge traced to something real in the code (§11)? Nothing invented?
 - [ ] Can any node, arrow, or label be removed or merged?
 - [ ] Accent on ≤2 elements? Legend covers exactly the types used? Within budget (§7)?
@@ -149,13 +149,13 @@ Don't use 3 identical cards. Vary widths (`1.1fr 1fr 0.9fr`), white background, 
 | **Minimal dark** | `assets/template-dark.html` | Dark docs, slides |
 | **Full editorial** | `assets/template-full.html` | Diagram + summary cards for a write-up |
 
-Worked examples for every type live in `assets/example-<type>[-dark|-full].html`.
+One worked example per type lives in `assets/example-<type>.html` (light). Apply the dark or full template for those variants.
 
 1. Copy the closest template next to the deliverable.
-2. Load the type reference.
+2. Read the type's section in `references/diagram-types.md`.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
 4. From this skill's directory run `python3 scripts/self_check.py <file>` and `python3 scripts/verify_geometry.py <file>`. Apply each finding as written (they name the part and the px to move), then rerun until clean.
-5. Optional render-and-look: `python3 scripts/export_png.py <file> <scratch-dir>/preview.png 1` (needs Playwright). Look for clipped text, stray labels, crossing connectors, uneven gaps; fix by restructuring, at most twice. If Playwright is missing, say "automated checks passed; not visually reviewed".
+5. Optional: open the file in a browser and look for clipped text, stray labels, crossing connectors, and uneven gaps. Fix by restructuring, at most twice. If you cannot view it, say "automated checks passed; not visually reviewed".
 6. Run the §9 checklist.
 
 ---
