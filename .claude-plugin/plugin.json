@@ -1,27 +1,20 @@
 {
   "name": "diagram-design",
-  "description": "Editorial diagrams in your brand, as self-contained HTML and SVG. Architecture, flowcharts, sequence, state machines, ER and database schemas, timelines, swimlanes, org charts, Gantt, Wardley maps, user journeys, service blueprints, UML class, lifecycle phase maps, and charts from bar, line and scatter to Sankey, treemap and heatmap, plus many more. Redraws draw.io, Mermaid, Excalidraw and PlantUML files. Exports SVG and PNG.",
-  "version": "2.6.192",
+  "description": "Generate self-contained HTML architecture diagrams from a codebase: architecture, layer stack, dependency graph, deployment, and sequence diagrams with inline SVG and an editorial design system.",
+  "version": "3.0.0",
   "author": {
     "name": "Cathryn Lavery",
     "url": "https://github.com/cathrynlavery"
   },
-  "homepage": "https://diagramdesign.dev",
-  "repository": "https://github.com/cathrynlavery/diagram-design",
+  "homepage": "https://github.com/utham9/diagram-design",
+  "repository": "https://github.com/utham9/diagram-design",
   "license": "MIT",
   "keywords": [
     "diagrams",
-    "svg",
     "architecture",
-    "flowchart",
-    "visualization",
-    "editorial",
-    "drawio",
-    "mermaid",
-    "plantuml",
-    "import",
-    "animation",
-    "semantic-patterns",
-    "schedule-network"
+    "svg",
+    "html",
+    "codebase",
+    "visualization"
   ]
 }
